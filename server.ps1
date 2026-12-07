@@ -54,11 +54,11 @@ Write-Host ''
 Write-Host 'NEW GAME - LOCAL SERVER' -ForegroundColor Green
 Write-Host $url
 Write-Host 'Keep this window open. Close it to stop the server.'
-Write-Host 'Updates: GitHub main, every 20 seconds.'
+Write-Host 'Updates: GitHub main, every 2 seconds.'
 Start-Process $url
 try {
     while ($true) {
-        if (((Get-Date) - $script:lastCheck).TotalSeconds -ge 20) { Update-Site }
+        if (((Get-Date) - $script:lastCheck).TotalSeconds -ge 2) { Update-Site }
         if (-not $listener.Pending()) { Start-Sleep -Milliseconds 60; continue }
         $client = $listener.AcceptTcpClient()
         try {
